@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Special Gift ✨</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Foreground Confetti Burst Canvas (available across all screens) -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- =====================================================================
+       EASY CONFIGURATION (Edit this section in IntelliJ / VS Code / Notepad)
+       ===================================================================== -->
+  <script>
+    const CFG = {
+      // Recipient & Sender details
+      name: "1109",
+      from: "Someone Who Adores You",
+
+      // Secret calculator password (typing this + "=" unlocks the surprise!)
+      password: "1109",
+
+      // 18th Birthday target date (YYYY-MM-DDTHH:MM:SS)
+      eighteenthDate: "2027-09-11T00:00:00",
+
+      // Browser tab title after unlocking
+      unlockedTitle: "Happy Birthday, 1109! 🎂✨",
+
+      // Typing effect lines in Hero section
+      quotes: [
+        "To 1109 — the brightest star in my quiet sky ✨",
+        "Every smile of yours turns ordinary evenings into magic 💖",
+        "Under pink skies & falling petals, I'm grateful for you 🌸",
+        "May every silent wish in your heart bloom into reality 🎂"
+      ],
+
+      // Emotional Anime Memory Gallery (img/1.jpg .. img/6.jpg)
+      memories: [
+        {
+          src: "img/1.jpg",
+          caption: "Twilight Overlook • Quiet Hearts",
+          note: "Standing under golden-purple skies, wishing time would pause right there.",
+          scene: "twilight",
+          tilt: -3.2
+        },
+        {
+          src: "img/2.jpg",
+          caption: "Petals Drifting Through Dusk",
+          note: "Warm streetlamps, soft breeze, and conversations I never want to end.",
+          scene: "sakura",
+          tilt: 2.6
+        },
+        {
+          src: "img/3.jpg",
+          caption: "Wishing Upon Shooting Stars",
+          note: "Looking up at the night sky and silently wishing for your endless happiness.",
+          scene: "stargaze",
+          tilt: -2.1
+        },
+        {
+          src: "img/4.jpg",
+          caption: "Rainy Evening & Warm Comfort",
+          note: "Soft city lights through raindrops—proof that your presence feels like home.",
+          scene: "rain",
+          tilt: 3.1
+        },
+        {
+          src: "img/5.jpg",
+          caption: "Lanterns Rising To 2027",
+          note: "A thousand glowing wishes drifting upward for your brightest chapter ahead.",
+          scene: "lanterns",
+          tilt: -2.7
+        },
+        {
+          src: "img/6.jpg",
+          caption: "Aurora Skies & Endless Dreams",
+          note: "No matter how far the horizon stretches, you will always be cherished.",
+          scene: "aurora",
+          tilt: 2.2
+        }
+      ],
+
+      // Interactive Surprise Gift Boxes (tap each gift box to unwrap!)
+      gifts: [
+        {
+          id: "gift-1",
+          theme: "pink-gold",
+          tag: "Gift #1 • Tap to Open",
+          title: "A Sky Full of Smiles",
+          icon: "🌸",
+          message: "May every single morning greet you with peace, laughter, and reasons to smile effortlessly."
+        },
+        {
+          id: "gift-2",
+          theme: "violet-rose",
+          tag: "Gift #2 • Tap to Open",
+          title: "Unbreakable Support",
+          icon: "💖",
+          message: "Through sunny days and quiet storms alike, someone is always silently rooting for you."
+        },
+        {
+          id: "gift-3",
+          theme: "gold-midnight",
+          tag: "Gift #3 • Tap to Open",
+          title: "Golden 18th Dream",
+          icon: "👑",
+          message: "As 2027 draws closer, may your 18th chapter shine brighter than any shooting star."
+        },
+        {
+          id: "gift-4",
+          theme: "sakura-pearl",
+          tag: "Gift #4 • Tap to Open",
+          title: "Forever Cherished",
+          icon: "✨",
+          message: "You are rare, gentle, and deeply loved—never forget how much light you bring to this world."
+        }
+      ],
+
+      // Love Letter paragraphs
+      letterGreeting: "Dearest 1109,",
+      letterParagraphs: [
+        "Happy Birthday to the one person who turns quiet moments into scenes straight out of a favourite anime. From the very day our paths crossed, your warmth and gentle smile have meant more to me than words can ever hold.",
+        "Every laugh we have shared, every late evening under glowing skies, and every tiny memory feels like a treasure I want to keep safe forever. You have a quiet magic that makes the whole world feel softer and brighter.",
+        "As you journey toward your 18th birthday in 2027 and every dream waiting beyond it, always remember how deeply valued, protected, and adored you are—today and every tomorrow."
+      ],
+      letterClosing: "Forever grateful for you,",
+      letterDate: "11 September • Special Edition"
+    };
+  </script>
+
+  <!-- =====================================================================
+       SCREEN 0: OPENING GIFT BOX (Tap to reveal Calculator Lock)
+       ===================================================================== -->
+  <section id="intro-gift-screen" class="intro-gift-screen" aria-label="Birthday Gift Box">
+    <div class="intro-stars" aria-hidden="true"></div>
+    <div class="intro-ambient-glow" aria-hidden="true"></div>
+
+    <div class="intro-content">
+      <span class="intro-badge">✨ A Secret Surprise For <span class="inline-name">1109</span> ✨</span>
+      <h1 class="intro-title gradient-text">Someone Sent You A Gift</h1>
+      <p class="intro-subtitle">Tap the glowing gift box to begin your birthday journey</p>
+
+      <div id="intro-gift-box" class="intro-gift-box" role="button" tabindex="0" aria-label="Tap to open gift box">
+        <div class="gift-halo" aria-hidden="true"></div>
+        <div class="hero-gift-3d">
+          <div class="gift-lid">
+            <div class="gift-bow">
+              <span class="bow-loop left"></span>
+              <span class="bow-loop right"></span>
+              <span class="bow-knot"></span>
+            </div>
+            <div class="lid-ribbon"></div>
+          </div>
+          <div class="gift-body">
+            <div class="body-ribbon-v"></div>
+            <div class="body-ribbon-h"></div>
+            <span class="gift-tag-heart">💖</span>
+          </div>
+        </div>
+        <span class="tap-hint">Tap to Open 🎁</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SCREEN 1: CALCULATOR LOCK
+       ===================================================================== -->
+  <main id="lock-screen" class="lock-screen hidden" aria-label="Calculator">
+    <div class="calc-ambient-glow" aria-hidden="true"></div>
+
+    <section id="calculator" class="calculator" role="application" aria-label="Secret Calculator Lock">
+      <header class="calc-top-bar">
+        <span class="calc-brand">
+          <span class="calc-dot"></span>
+          CASIO-fx
+        </span>
+        <button id="hint-trigger" class="calc-model" type="button" title="Calculator Model">
+          1109-S
+        </button>
+      </header>
+
+      <p id="calc-hint" class="calc-hint" aria-live="polite"></p>
+
+      <div class="calc-screen">
+        <div id="calc-history" class="calc-history">&nbsp;</div>
+        <div id="calc-display" class="calc-display" aria-live="polite">0</div>
+      </div>
+
+      <div class="calc-grid">
+        <button type="button" class="btn btn-fn" data-action="clear">C</button>
+        <button type="button" class="btn btn-fn" data-action="delete" aria-label="Backspace">⌫</button>
+        <button type="button" class="btn btn-fn" data-op="%">%</button>
+        <button type="button" class="btn btn-op" data-op="/">÷</button>
+
+        <button type="button" class="btn btn-num" data-num="7">7</button>
+        <button type="button" class="btn btn-num" data-num="8">8</button>
+        <button type="button" class="btn btn-num" data-num="9">9</button>
+        <button type="button" class="btn btn-op" data-op="*">×</button>
+
+        <button type="button" class="btn btn-num" data-num="4">4</button>
+        <button type="button" class="btn btn-num" data-num="5">5</button>
+        <button type="button" class="btn btn-num" data-num="6">6</button>
+        <button type="button" class="btn btn-op" data-op="-">−</button>
+
+        <button type="button" class="btn btn-num" data-num="1">1</button>
+        <button type="button" class="btn btn-num" data-num="2">2</button>
+        <button type="button" class="btn btn-num" data-num="3">3</button>
+        <button type="button" class="btn btn-op" data-op="+">+</button>
+
+        <button type="button" class="btn btn-fn" data-action="toggle-sign">±</button>
+        <button type="button" class="btn btn-num" data-num="0">0</button>
+        <button type="button" class="btn btn-num" data-num=".">.</button>
+        <button type="button" class="btn btn-eq" data-action="equals">=</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       SCREEN 2: BIRTHDAY SURPRISE WORLD
+       ===================================================================== -->
+  <div id="surprise-world" class="surprise-world hidden" aria-hidden="true">
+    <!-- Dreamy Aurora Ribbons -->
+    <div class="aurora-layer" aria-hidden="true">
+      <div class="aurora-blob blob-1"></div>
+      <div class="aurora-blob blob-2"></div>
+      <div class="aurora-blob blob-3"></div>
+    </div>
+
+    <!-- Dreamy Background Canvas (Stars, Sakura Petals, Floating Hearts & Stardust Trail) -->
+    <canvas id="bg-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- Floating Controls Bar -->
+    <div class="floating-controls">
+      <button id="music-btn" class="pill-btn music-pill" type="button" aria-pressed="false">
+        <span class="eq-bars" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span class="music-label">Play Birthday Song</span>
+      </button>
+      <button id="relock-btn" class="pill-btn lock-pill" type="button" title="Back to Calculator">
+        🔒 Lock
+      </button>
+    </div>
+
+    <!-- HERO & LIVE COUNTERS -->
+    <header class="hero-section">
+      <div class="hero-inner glass-card shimmer-card">
+        <div class="moon-crest" aria-hidden="true">🌙</div>
+
+        <div id="milestone-badge" class="milestone-badge">
+          ✨ Special Birthday Surprise • Road to 18th (2027) ✨
+        </div>
+
+        <div class="hero-cake-wrap" aria-hidden="true">
+          <div class="cake-halo"></div>
+          <span class="hero-cake-emoji">🎂</span>
+        </div>
+
+        <h1 class="hero-title">
+          Happy Birthday, <span id="hero-name">1109</span>!
+        </h1>
+
+        <p class="typing-wrapper">
+          <span id="typing-text" class="typing-text"></span><span class="typing-cursor">|</span>
+        </p>
+
+        <div class="hero-actions">
+          <button id="celebrate-btn" class="action-btn primary-glow" type="button">
+            🎉 Confetti Burst
+          </button>
+          <button id="hero-music-btn" class="action-btn secondary-glass" type="button">
+            🎵 Play Melody
+          </button>
+          <a href="#gifts-section" class="action-btn secondary-glass">
+            🎁 Open Gifts
+          </a>
+          <a href="#letter-section" class="action-btn secondary-glass">
+            💌 Read Letter
+          </a>
+        </div>
+
+        <!-- 18th Birthday Countdown -->
+        <div class="counters-grid">
+          <article class="counter-card glass-subcard">
+            <h2 id="countdown-heading" class="counter-heading">👑 Countdown to 18th Birthday (2027)</h2>
+            <div id="bday-countdown" class="counter-boxes">
+              <div class="time-box"><span id="cd-days">0</span><small>Days</small></div>
+              <div class="time-box"><span id="cd-hours">0</span><small>Hours</small></div>
+              <div class="time-box"><span id="cd-mins">0</span><small>Mins</small></div>
+              <div class="time-box"><span id="cd-secs">0</span><small>Secs</small></div>
+            </div>
+            <p id="eighteenth-special-msg" class="eighteenth-special-msg hidden">
+              🎉 Welcome to 18! Your golden chapter has officially begun! ✨
+            </p>
+          </article>
+        </div>
+      </div>
+    </header>
+
+    <!-- MEMORY GALLERY (EMOTIONAL ANIME SCENES) -->
+    <section id="gallery-section" class="content-section">
+      <div class="section-header reveal-item">
+        <span class="section-tag">🌸 Starlit &amp; Heartfelt Moments</span>
+        <h2 class="section-title gradient-text">Our Dreamy Anime Gallery</h2>
+        <p class="section-subtitle">
+          Hover any polaroid to straighten it, click to view up close, or add your own favourite photos anytime!
+        </p>
+        <div class="gallery-toolbar">
+          <label for="photo-upload" class="action-btn secondary-glass upload-label">
+            📸 Upload / Preview Photos
+          </label>
+          <input id="photo-upload" type="file" accept="image/*" multiple hidden />
+          <button id="add-confetti-gallery" class="action-btn secondary-glass" type="button">
+            ✨ Sprinkle Sparkles
+          </button>
+        </div>
+      </div>
+
+      <div id="gallery-grid" class="polaroid-grid"></div>
+    </section>
+
+    <!-- INTERACTIVE GIFT BOXES -->
+    <section id="gifts-section" class="content-section">
+      <div class="section-header reveal-item">
+        <span class="section-tag">🎀 Wrapped With Stardust &amp; Love</span>
+        <h2 class="section-title gradient-text">Tap To Unwrap Your Birthday Gifts</h2>
+        <p class="section-subtitle">
+          Four little mystery gift boxes waiting just for <span class="inline-name">1109</span> — tap each ribboned box to open it!
+        </p>
+        <div class="gift-progress-wrap">
+          <span id="gift-progress-pill" class="gift-progress-pill">🎁 0 / 4 Gifts Unwrapped</span>
+          <button id="rewrap-gifts-btn" class="action-btn secondary-glass hidden" type="button">
+            🎀 Wrap Gifts Again
+          </button>
+        </div>
+      </div>
+
+      <div id="gifts-grid" class="gifts-grid"></div>
+    </section>
+
+    <!-- LOVE LETTER -->
+    <section id="letter-section" class="content-section">
+      <div class="section-header reveal-item">
+        <span class="section-tag">💌 Straight From The Heart</span>
+        <h2 class="section-title gradient-text">A Letter Just For You</h2>
+      </div>
+
+      <div class="letter-stage reveal-item">
+        <div id="envelope-cover" class="envelope-cover glass-card shimmer-card">
+          <div class="wax-seal-btn" id="open-letter-btn" role="button" tabindex="0" aria-label="Open Love Letter">
+            <span class="seal-heart">❤</span>
+          </div>
+          <p class="envelope-prompt">Tap the golden wax seal to unseal your letter ✨</p>
+        </div>
+
+        <article id="paper-letter" class="paper-letter is-collapsed">
+          <div class="paper-header">
+            <span id="letter-date" class="letter-date"></span>
+            <span class="letter-stamp">🌸 11·09</span>
+          </div>
+          <p id="letter-greeting" class="letter-greeting"></p>
+          <div id="letter-body" class="letter-body"></div>
+          <div class="letter-footer">
+            <p id="letter-closing" class="letter-closing"></p>
+            <p id="letter-signature" class="letter-signature"></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE BIRTHDAY CAKE -->
+    <section id="cake-section" class="content-section">
+      <div class="section-header reveal-item">
+        <span class="section-tag">🕯️ Make A Secret Wish</span>
+        <h2 class="section-title gradient-text">Tap The Cake To Blow Out Candles</h2>
+        <p class="section-subtitle">Close your eyes, wish for something magical, and tap the flames!</p>
+      </div>
+
+      <div class="cake-stage glass-card shimmer-card reveal-item">
+        <div id="interactive-cake" class="interactive-cake" role="button" tabindex="0" aria-label="Birthday cake with lit candles. Click to blow out candles.">
+          <!-- Candles -->
+          <div class="candles-row">
+            <div class="candle">
+              <div class="flame"></div>
+              <div class="smoke"></div>
+              <div class="wick"></div>
+              <div class="candle-body c1"></div>
+            </div>
+            <div class="candle candle-tall">
+              <div class="flame"></div>
+              <div class="smoke"></div>
+              <div class="wick"></div>
+              <div class="candle-body c2"></div>
+            </div>
+            <div class="candle">
+              <div class="flame"></div>
+              <div class="smoke"></div>
+              <div class="wick"></div>
+              <div class="candle-body c3"></div>
+            </div>
+          </div>
+
+          <!-- Top Tier -->
+          <div class="cake-tier tier-top">
+            <div class="icing-drip"></div>
+            <div class="cake-berries">
+              <span>🍓</span><span>✨</span><span>🍓</span>
+            </div>
+          </div>
+          <!-- Middle Tier -->
+          <div class="cake-tier tier-mid">
+            <div class="icing-drip"></div>
+            <div class="cake-ribbon">1109 • 18 ✨</div>
+          </div>
+          <!-- Base Tier -->
+          <div class="cake-tier tier-base">
+            <div class="icing-drip"></div>
+            <div class="cake-pearls">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <!-- Cake Plate -->
+          <div class="cake-plate"></div>
+        </div>
+
+        <p id="wish-message" class="wish-message">
+          ✨ Tap the cake or button below to blow out the candles!
+        </p>
+
+        <div class="cake-controls">
+          <button id="blow-candles-btn" class="action-btn primary-glow" type="button">
+            💨 Blow Out Candles
+          </button>
+          <button id="relight-candles-btn" class="action-btn secondary-glass hidden" type="button">
+            🕯️ Relight Candles
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>
+        Made with 💖, anime skies &amp; stardust • For
+        <span id="footer-name">1109</span> • From <span id="footer-from">Someone Who Adores You</span>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Polaroid Lightbox Modal -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Photo Preview">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close Preview">✕</button>
+    <div class="lightbox-card">
+      <div id="lightbox-media" class="lightbox-media"></div>
+      <h3 id="lightbox-caption" class="lightbox-caption"></h3>
+      <p id="lightbox-note" class="lightbox-note"></p>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
