@@ -30,7 +30,11 @@
     cdSecs: document.getElementById("cd-secs"),
     bdayCountdown: document.getElementById("bday-countdown"),
     countdownHeading: document.getElementById("countdown-heading"),
-    eighteenthMsg: document.getElementById("eighteenth-special-msg"),
+    targetReachedMsg: document.getElementById("target-reached-msg"),
+    spotlightQuote: document.getElementById("spotlight-quote"),
+    spotlightSub: document.getElementById("spotlight-sub"),
+    nextQuoteBtn: document.getElementById("next-quote-btn"),
+    quotesGrid: document.getElementById("quotes-grid"),
     galleryGrid: document.getElementById("gallery-grid"),
     photoUpload: document.getElementById("photo-upload"),
     giftsGrid: document.getElementById("gifts-grid"),
@@ -837,16 +841,16 @@
 
   function updateCounters() {
     const now = new Date();
-    const eighteenth = new Date(CFG.eighteenthDate);
+    const target = new Date(CFG.targetDate);
 
-    const remainingMs = eighteenth - now;
+    const remainingMs = target - now;
     if (remainingMs <= 0) {
-      el.countdownHeading.textContent = "👑 18th Birthday Special Mode Unlocked!";
+      el.countdownHeading.textContent = `🎉 Welcome to ${CFG.targetLabel}!`;
       el.bdayCountdown.classList.add("hidden");
-      el.eighteenthMsg.classList.remove("hidden");
+      el.targetReachedMsg.classList.remove("hidden");
     } else {
       el.bdayCountdown.classList.remove("hidden");
-      el.eighteenthMsg.classList.add("hidden");
+      el.targetReachedMsg.classList.add("hidden");
       const remSecs = Math.floor(remainingMs / 1000);
       el.cdDays.textContent = Math.floor(remSecs / 86400);
       el.cdHours.textContent = String(Math.floor((remSecs % 86400) / 3600)).padStart(2, "0");
@@ -862,75 +866,66 @@
   }
 
   /* =======================================================================
-     6. MEMORY GALLERY + EMOTIONAL ANIME FALLBACKS + UPLOAD PREVIEW
+     5B. EMOTIONAL LOVE QUOTES SPOTLIGHT & GRID
      ======================================================================= */
-  function buildAnimeSvg(scene, index) {
-    const scenes = {
-      twilight: `
-        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="sky1" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#35155d"/>
-              <stop offset="55%" stop-color="#ff5e9c"/>
-              <stop offset="100%" stop-color="#ffd166"/>
-            </linearGradient>
-          </defs>
-          <rect width="400" height="300" fill="url(#sky1)"/>
-          <circle cx="290" cy="95" r="46" fill="#fff3b0" opacity="0.85"/>
-          <rect x="0" y="210" width="400" height="90" fill="#230e3d"/>
-          <circle cx="235" cy="145" r="22" fill="#1b0a31"/>
-          <path d="M205 215 Q235 168 265 215 Z" fill="#1b0a31"/>
-          <circle cx="155" cy="155" r="20" fill="#2b124d"/>
-          <path d="M130 215 Q155 173 180 215 Z" fill="#2b124d"/>
-          <text x="20" y="276" fill="#ffd166" font-family="Georgia" font-size="14">Twilight Hearts • img/${index + 1}.jpg</text>
-        </svg>`,
-      sakura: `
-        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#240b4c"/>
-              <stop offset="65%" stop-color="#9d4edd"/>
-              <stop offset="100%" stop-color="#ff85b3"/>
-            </linearGradient>
-          </defs>
-          <rect width="400" height="300" fill="url(#sky2)"/>
-          <path d="M0 245 Q200 210 400 245 L400 300 L0 300 Z" fill="#18082e"/>
-          <circle cx="95" cy="80" r="65" fill="#ff9ebb" opacity="0.88"/>
-          <circle cx="315" cy="85" r="55" fill="#ff9ebb" opacity="0.82"/>
-          <circle cx="160" cy="130" r="4" fill="#ffe5f1"/><circle cx="260" cy="115" r="3" fill="#ffe5f1"/>
-          <text x="20" y="280" fill="#ffe4f2" font-family="Georgia" font-size="14">Sakura Dusk • img/${index + 1}.jpg</text>
-        </svg>`,
-      stargaze: `
-        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-          <rect width="400" height="300" fill="#0d0420"/>
-          <circle cx="310" cy="70" r="34" fill="#ffd166"/>
-          <circle cx="324" cy="62" r="30" fill="#0d0420"/>
-          <path d="M55 110 L135 70" stroke="#ffd166" stroke-width="2" opacity="0.8"/>
-          <rect x="0" y="210" width="400" height="90" fill="#180936"/>
-          <text x="20" y="276" fill="#ffd166" font-family="Georgia" font-size="14">Starry Rooftop • img/${index + 1}.jpg</text>
-        </svg>`,
-      rain: `
-        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-          <rect width="400" height="300" fill="#1b0a33"/>
-          <circle cx="140" cy="120" r="35" fill="#ff4d94" opacity="0.35"/>
-          <circle cx="260" cy="140" r="45" fill="#ffd166" opacity="0.28"/>
-          <text x="20" y="276" fill="#ffd166" font-family="Georgia" font-size="14">Rainy Comfort • img/${index + 1}.jpg</text>
-        </svg>`,
-      lanterns: `
-        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-          <rect width="400" height="300" fill="#15072b"/>
-          <rect x="110" y="75" width="32" height="44" rx="8" fill="#ffd166" opacity="0.85"/>
-          <rect x="240" y="55" width="36" height="48" rx="8" fill="#ff9f1c" opacity="0.85"/>
-          <text x="20" y="276" fill="#ffd166" font-family="Georgia" font-size="14">Golden Lanterns • img/${index + 1}.jpg</text>
-        </svg>`,
-      aurora: `
-        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-          <rect width="400" height="300" fill="#100525"/>
-          <path d="M0 110 Q180 40 400 120" stroke="#ff7eb6" stroke-width="26" fill="none" opacity="0.35"/>
-          <text x="20" y="276" fill="#ffd166" font-family="Georgia" font-size="14">Aurora Dreams • img/${index + 1}.jpg</text>
-        </svg>`
-    };
-    return scenes[scene] || scenes.stargaze;
+  let activeQuoteIdx = 0;
+
+  function setSpotlightQuote(idx) {
+    if (!CFG.loveQuotes || !CFG.loveQuotes.length) return;
+    activeQuoteIdx = idx % CFG.loveQuotes.length;
+    const item = CFG.loveQuotes[activeQuoteIdx];
+
+    el.spotlightQuote.style.opacity = "0";
+    setTimeout(() => {
+      el.spotlightQuote.textContent = item.quote;
+      el.spotlightSub.textContent = item.sub;
+      el.spotlightQuote.style.opacity = "1";
+    }, 180);
+
+    el.quotesGrid.querySelectorAll(".quote-mini-card").forEach((card, i) => {
+      card.classList.toggle("is-active", i === activeQuoteIdx);
+    });
+  }
+
+  function renderLoveQuotes() {
+    if (!CFG.loveQuotes || !CFG.loveQuotes.length) return;
+    el.quotesGrid.innerHTML = "";
+
+    CFG.loveQuotes.forEach((item, idx) => {
+      const card = document.createElement("article");
+      card.className = `quote-mini-card reveal-item${idx === 0 ? " is-active" : ""}`;
+      card.style.transitionDelay = `${idx * 80}ms`;
+      card.innerHTML = `
+        <span class="quote-mini-tag">${item.tag}</span>
+        <p class="quote-mini-body">“${item.quote}”</p>
+        <p class="quote-mini-sub">${item.sub}</p>
+      `;
+      card.addEventListener("click", () => {
+        setSpotlightQuote(idx);
+        audioPlayer.playSparkleChime();
+      });
+      el.quotesGrid.appendChild(card);
+    });
+
+    el.spotlightQuote.textContent = CFG.loveQuotes[0].quote;
+    el.spotlightSub.textContent = CFG.loveQuotes[0].sub;
+  }
+
+  el.nextQuoteBtn.addEventListener("click", () => {
+    setSpotlightQuote(activeQuoteIdx + 1);
+    audioPlayer.playSparkleChime();
+  });
+
+  /* =======================================================================
+     6. ONE-SIDED LOVE GALLERY + FALLBACKS + UPLOAD PREVIEW
+     ======================================================================= */
+  function buildFallbackSceneSvg(index) {
+    return `
+      <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="300" fill="#180833"/>
+        <circle cx="200" cy="135" r="55" fill="#ff4d94" opacity="0.28"/>
+        <text x="20" y="276" fill="#ffd166" font-family="Georgia" font-size="14">Quiet Love • img/${index + 1}.svg</text>
+      </svg>`;
   }
 
   function createPolaroidCard(item, index) {
@@ -950,7 +945,7 @@
     img.alt = item.caption;
     img.loading = "lazy";
     img.onerror = () => {
-      photoWrap.innerHTML = buildAnimeSvg(item.scene, index);
+      photoWrap.innerHTML = buildFallbackSceneSvg(index);
     };
     photoWrap.appendChild(img);
 
@@ -1175,6 +1170,7 @@
      INITIALIZE ON LOAD
      ======================================================================= */
   hydratePersonalDetails();
+  renderLoveQuotes();
   renderGallery();
   renderGifts();
   resizeCanvases();

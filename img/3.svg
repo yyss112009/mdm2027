@@ -1,0 +1,45 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b031a"/>
+      <stop offset="55%" stop-color="#35145d"/>
+      <stop offset="100%" stop-color="#ff6b9d" stop-opacity="0.72"/>
+    </linearGradient>
+    <radialGradient id="sunset3" cx="50%" cy="62%" r="48%">
+      <stop offset="0%" stop-color="#ffd166" stop-opacity="0.8"/>
+      <stop offset="55%" stop-color="#ff4d94" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#35145d" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur3"><feGaussianBlur stdDeviation="12"/></filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg3)"/>
+  <circle cx="400" cy="340" r="270" fill="url(#sunset3)"/>
+  <!-- Horizon & silhouette trees -->
+  <path d="M0 440 Q200 415 400 432 Q600 448 800 422 L800 600 L0 600 Z" fill="#120624"/>
+  <!-- Park bench -->
+  <g fill="#080214">
+    <rect x="255" y="395" width="290" height="12" rx="4"/>
+    <rect x="255" y="416" width="290" height="12" rx="4"/>
+    <rect x="248" y="440" width="304" height="15" rx="4"/>
+    <rect x="275" y="390" width="12" height="105"/>
+    <rect x="513" y="390" width="12" height="105"/>
+  </g>
+  <!-- One person sitting alone on the left side, leaving the right side empty -->
+  <g fill="#05010d">
+    <circle cx="332" cy="364" r="17"/>
+    <path d="M310 442 Q314 388 332 384 Q352 388 356 442 Z"/>
+    <path d="M318 442 L316 495 M345 442 L347 495" stroke="#05010d" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <!-- Soft floating golden leaves -->
+  <g fill="#ffd166" opacity="0.72">
+    <ellipse cx="160" cy="240" rx="6" ry="3" transform="rotate(25 160 240)"/>
+    <ellipse cx="470" cy="280" rx="7" ry="3" transform="rotate(-18 470 280)"/>
+    <ellipse cx="620" cy="210" rx="5" ry="2.5" transform="rotate(35 620 210)"/>
+    <ellipse cx="520" cy="360" rx="6" ry="2.8" transform="rotate(-30 520 360)"/>
+  </g>
+  <!-- Stars -->
+  <g fill="#fff8e8" opacity="0.8">
+    <circle cx="130" cy="80" r="2"/><circle cx="290" cy="60" r="1.8"/><circle cx="510" cy="70" r="2.2"/>
+    <circle cx="660" cy="95" r="2"/><circle cx="410" cy="45" r="1.5"/>
+  </g>
+</svg>

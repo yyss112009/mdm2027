@@ -1,0 +1,56 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#16082c"/>
+      <stop offset="55%" stop-color="#2c124d"/>
+      <stop offset="100%" stop-color="#120620"/>
+    </linearGradient>
+    <radialGradient id="candle2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffe599" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#ff9f1c" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#ff9f1c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="paperGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff8ef"/>
+      <stop offset="100%" stop-color="#f2decb"/>
+    </linearGradient>
+    <filter id="blur2"><feGaussianBlur stdDeviation="10"/></filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg2)"/>
+  <!-- Rainy night window backdrop -->
+  <rect x="65" y="40" width="670" height="330" rx="14" fill="#0d051c" stroke="#3c2263" stroke-width="6"/>
+  <g filter="url(#blur2)" opacity="0.65">
+    <circle cx="190" cy="180" r="36" fill="#ff4d94"/>
+    <circle cx="300" cy="135" r="24" fill="#ffd166"/>
+    <circle cx="520" cy="195" r="42" fill="#c77dff"/>
+    <circle cx="620" cy="145" r="28" fill="#ff85b3"/>
+  </g>
+  <!-- Raindrops on glass -->
+  <g fill="#f5e6ff" opacity="0.35">
+    <circle cx="140" cy="110" r="3"/><circle cx="240" cy="220" r="2.5"/><circle cx="360" cy="95" r="3.5"/>
+    <circle cx="445" cy="245" r="2.5"/><circle cx="585" cy="115" r="3"/><circle cx="660" cy="235" r="3"/>
+  </g>
+  <!-- Wooden desk -->
+  <path d="M0 370 L800 370 L800 600 L0 600 Z" fill="#1b0d24"/>
+  <path d="M0 370 L800 370 L800 385 L0 385 Z" fill="#35193d"/>
+  <!-- Candle glow & wax candle -->
+  <circle cx="600" cy="285" r="165" fill="url(#candle2)"/>
+  <rect x="582" y="305" width="36" height="92" rx="6" fill="#fff1df"/>
+  <path d="M600 264 Q612 288 600 300 Q588 288 600 264 Z" fill="#ffd166"/>
+  <ellipse cx="600" cy="289" rx="4" ry="8" fill="#ffffff"/>
+  <!-- Unsent folded letter envelope -->
+  <g transform="translate(220 390) rotate(-6)">
+    <rect x="0" y="0" width="270" height="155" rx="8" fill="url(#paperGrad)" stroke="#d9b5a0" stroke-width="2"/>
+    <path d="M0 0 L135 88 L270 0" fill="none" stroke="#d19a8a" stroke-width="2.5"/>
+    <circle cx="135" cy="86" r="18" fill="#c92a6a"/>
+    <text x="126" y="92" fill="#ffd166" font-size="16">❤</text>
+  </g>
+  <!-- Single velvet rose beside the letter -->
+  <g transform="translate(495 450) rotate(22)">
+    <path d="M-85 35 Q-20 15 45 5" stroke="#2d6a4f" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <ellipse cx="-25" cy="14" rx="16" ry="7" fill="#40916c" transform="rotate(-25 -25 14)"/>
+    <circle cx="52" cy="4" r="20" fill="#c9184a"/>
+    <circle cx="48" cy="0" r="13" fill="#ff4d6d"/>
+    <circle cx="51" cy="2" r="7" fill="#ff8fa3"/>
+  </g>
+</svg>

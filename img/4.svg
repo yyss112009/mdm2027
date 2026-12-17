@@ -1,0 +1,43 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#070214"/>
+      <stop offset="60%" stop-color="#220b45"/>
+      <stop offset="100%" stop-color="#48156b"/>
+    </linearGradient>
+    <radialGradient id="moon4" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.95"/>
+      <stop offset="35%" stop-color="#ffd166" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#ffd166" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow4"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg4)"/>
+  <!-- Shooting star & moon -->
+  <circle cx="400" cy="145" r="120" fill="url(#moon4)"/>
+  <circle cx="400" cy="145" r="36" fill="#fff7d4"/>
+  <circle cx="414" cy="136" r="31" fill="#0b031d"/>
+  <line x1="170" y1="95" x2="275" y2="145" stroke="#ffd166" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="275" cy="145" r="3.5" fill="#ffffff"/>
+  <!-- Stars -->
+  <g fill="#ffffff" opacity="0.8">
+    <circle cx="90" cy="70" r="1.8"/><circle cx="150" cy="190" r="1.4"/><circle cx="280" cy="60" r="2"/>
+    <circle cx="530" cy="80" r="2"/><circle cx="640" cy="130" r="1.5"/><circle cx="715" cy="70" r="2.2"/>
+    <circle cx="585" cy="210" r="1.6"/><circle cx="115" cy="260" r="1.8"/>
+  </g>
+  <!-- Water reflection between two shores -->
+  <rect x="0" y="450" width="800" height="150" fill="#0c041e"/>
+  <ellipse cx="400" cy="510" rx="160" ry="20" fill="#ffd166" opacity="0.18" filter="url(#glow4)"/>
+  <!-- Left & right distant cliffs -->
+  <path d="M0 390 Q140 375 230 455 L0 455 Z" fill="#110524"/>
+  <path d="M800 395 Q660 378 570 455 L800 455 Z" fill="#110524"/>
+  <!-- Two figures on separate cliffs under the same sky -->
+  <g fill="#06020e">
+    <circle cx="145" cy="348" r="13"/>
+    <path d="M128 392 Q145 362 162 392 Z"/>
+    <circle cx="655" cy="350" r="13"/>
+    <path d="M638 395 Q655 364 672 395 Z"/>
+  </g>
+  <!-- Faint golden thread of silent connection -->
+  <path d="M155 368 Q400 295 645 370" fill="none" stroke="#ffd166" stroke-width="1.8" stroke-dasharray="6 8" opacity="0.65"/>
+</svg>

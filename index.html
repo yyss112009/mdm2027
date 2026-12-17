@@ -17,67 +17,92 @@
     const CFG = {
       // Recipient & Sender details
       name: "1109",
-      from: "Someone Who Adores You",
+      from: "Someone Who Loves You Silently",
 
       // Secret calculator password (typing this + "=" unlocks the surprise!)
       password: "1109",
 
-      // 18th Birthday target date (YYYY-MM-DDTHH:MM:SS)
-      eighteenthDate: "2027-09-11T00:00:00",
+      // Target countdown date: 1 January 2027 (1/1/2027)
+      targetDate: "2027-01-01T00:00:00",
+      targetLabel: "1 / 1 / 2027",
 
       // Browser tab title after unlocking
       unlockedTitle: "Happy Birthday, 1109! 🎂✨",
 
-      // Typing effect lines in Hero section
+      // Typing effect lines in Hero section (Full English, emotional)
       quotes: [
-        "To 1109 — the brightest star in my quiet sky ✨",
-        "Every smile of yours turns ordinary evenings into magic 💖",
-        "Under pink skies & falling petals, I'm grateful for you 🌸",
-        "May every silent wish in your heart bloom into reality 🎂"
+        "To 1109 — the quiet miracle my heart never stops choosing ✨",
+        "Even from afar, your smile remains my favourite view in the world 💖",
+        "Some feelings need no confession to be real and everlasting 🌸",
+        "I may love you in silence, yet I wish you the loudest joy today 🎂"
       ],
 
-      // Emotional Anime Memory Gallery (img/1.jpg .. img/6.jpg)
+      // Featured Emotional One-Sided Love Quotes (Full English)
+      loveQuotes: [
+        {
+          tag: "Quiet Devotion",
+          quote: "The hardest part of loving someone silently is smiling as if they are just another face, when to you they are the whole universe.",
+          sub: "— Unspoken feelings, kept safe for 1109"
+        },
+        {
+          tag: "From Afar",
+          quote: "I never asked for you to love me back; I only ever wished for every path you walk to be filled with light and peace.",
+          sub: "— A prayer whispered every night"
+        },
+        {
+          tag: "Hidden Chapters",
+          quote: "Every unread message I typed and erased still carries a piece of my heart that belongs only to you.",
+          sub: "— Written in silence, felt deeply"
+        },
+        {
+          tag: "Always Yours",
+          quote: "Even if our stories never share the same page, you will forever remain my favourite chapter.",
+          sub: "— Cherished beyond distance & time"
+        }
+      ],
+
+      // Emotional One-Sided Love Photo Gallery (img/1.svg .. img/6.svg)
       memories: [
         {
-          src: "img/1.jpg",
-          caption: "Twilight Overlook • Quiet Hearts",
-          note: "Standing under golden-purple skies, wishing time would pause right there.",
-          scene: "twilight",
+          src: "img/1.svg",
+          caption: "Loving You From Afar",
+          note: "Watching you walk ahead under warm streetlights, grateful just to see you smile.",
+          scene: "afar",
           tilt: -3.2
         },
         {
-          src: "img/2.jpg",
-          caption: "Petals Drifting Through Dusk",
-          note: "Warm streetlamps, soft breeze, and conversations I never want to end.",
-          scene: "sakura",
+          src: "img/2.svg",
+          caption: "The Unsent Letter",
+          note: "Words folded quietly beside a single rose—everything I never knew how to say out loud.",
+          scene: "letter",
           tilt: 2.6
         },
         {
-          src: "img/3.jpg",
-          caption: "Wishing Upon Shooting Stars",
-          note: "Looking up at the night sky and silently wishing for your endless happiness.",
-          scene: "stargaze",
+          src: "img/3.svg",
+          caption: "The Empty Space Beside Me",
+          note: "Even in a crowded world, the seat next to my heart still waits quietly for you.",
+          scene: "bench",
           tilt: -2.1
         },
         {
-          src: "img/4.jpg",
-          caption: "Rainy Evening & Warm Comfort",
-          note: "Soft city lights through raindrops—proof that your presence feels like home.",
-          scene: "rain",
+          src: "img/4.svg",
+          caption: "Same Sky, Different Worlds",
+          note: "Separated by silence, yet connected every night beneath the very same crescent moon.",
+          scene: "samesky",
           tilt: 3.1
         },
         {
-          src: "img/5.jpg",
-          caption: "Lanterns Rising To 2027",
-          note: "A thousand glowing wishes drifting upward for your brightest chapter ahead.",
+          src: "img/5.svg",
+          caption: "Silent Wishes On Water",
+          note: "Every lantern sent into the night carries one quiet wish: may you always be happy.",
           scene: "lanterns",
           tilt: -2.7
         },
         {
-          src: "img/6.jpg",
-          caption: "Aurora Skies & Endless Dreams",
-          note: "No matter how far the horizon stretches, you will always be cherished.",
-          scene: "aurora",
+          src: "img/6.svg",
+          caption: "The Smile I Guard In Silence",
+          note: "A heart traced softly through rainy glass—proof that gentle feelings never fade.",
+          scene: "window",
           tilt: 2.2
         }
       ],
@@ -88,45 +113,45 @@
           id: "gift-1",
           theme: "pink-gold",
           tag: "Gift #1 • Tap to Open",
-          title: "A Sky Full of Smiles",
+          title: "Endless Happiness",
           icon: "🌸",
-          message: "May every single morning greet you with peace, laughter, and reasons to smile effortlessly."
+          message: "Even from a distance, my biggest wish is that your days are filled with effortless smiles and calm mornings."
         },
         {
           id: "gift-2",
           theme: "violet-rose",
           tag: "Gift #2 • Tap to Open",
-          title: "Unbreakable Support",
+          title: "Silent Protection",
           icon: "💖",
-          message: "Through sunny days and quiet storms alike, someone is always silently rooting for you."
+          message: "Whenever life feels heavy, remember someone out there quietly prays for your strength and peace every single day."
         },
         {
           id: "gift-3",
           theme: "gold-midnight",
           tag: "Gift #3 • Tap to Open",
-          title: "Golden 18th Dream",
-          icon: "👑",
-          message: "As 2027 draws closer, may your 18th chapter shine brighter than any shooting star."
+          title: "New Year 2027 Light",
+          icon: "✨",
+          message: "As we count down toward 1/1/2027, may every dream waiting in your heart bloom brighter than ever before."
         },
         {
           id: "gift-4",
           theme: "sakura-pearl",
           tag: "Gift #4 • Tap to Open",
-          title: "Forever Cherished",
-          icon: "✨",
-          message: "You are rare, gentle, and deeply loved—never forget how much light you bring to this world."
+          title: "Unconditional Care",
+          icon: "🌹",
+          message: "True love asks for nothing in return—it simply celebrates your existence and wishes the whole world for you."
         }
       ],
 
-      // Love Letter paragraphs
+      // Love Letter paragraphs (Full English, emotional)
       letterGreeting: "Dearest 1109,",
       letterParagraphs: [
-        "Happy Birthday to the one person who turns quiet moments into scenes straight out of a favourite anime. From the very day our paths crossed, your warmth and gentle smile have meant more to me than words can ever hold.",
-        "Every laugh we have shared, every late evening under glowing skies, and every tiny memory feels like a treasure I want to keep safe forever. You have a quiet magic that makes the whole world feel softer and brighter.",
-        "As you journey toward your 18th birthday in 2027 and every dream waiting beyond it, always remember how deeply valued, protected, and adored you are—today and every tomorrow."
+        "Happy Birthday to the soul who taught my heart how deeply it is possible to care in silence. Without ever needing to claim a place by your side, you became the calmest, brightest thought in my every day.",
+        "There is a quiet beauty in loving someone from afar—celebrating your wins in secret, wishing away every sadness you might face, and keeping your smile tucked safely inside my favourite memories.",
+        "As the clock ticks toward 1/1/2027 and a brand-new chapter unfolds ahead of you, my only wish remains unchanged: stay happy, stay radiant, and never forget how deeply cherished you are."
       ],
-      letterClosing: "Forever grateful for you,",
-      letterDate: "11 September • Special Edition"
+      letterClosing: "Always cheering for you in silence,",
+      letterDate: "Dedicated to 1109 • Heartfelt Edition"
     };
   </script>
 
@@ -228,8 +253,17 @@
       <div class="aurora-blob blob-3"></div>
     </div>
 
-    <!-- Dreamy Background Canvas (Stars, Sakura Petals, Floating Hearts & Stardust Trail) -->
+    <!-- Dreamy Background Canvas (Stars, Petals, Floating Hearts & Stardust Trail) -->
     <canvas id="bg-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- Floating Quick Navigation Bar -->
+    <nav class="floating-nav" aria-label="Section Navigation">
+      <a href="#quotes-section" class="nav-chip">💭 Quotes</a>
+      <a href="#gallery-section" class="nav-chip">🖼️ Photos</a>
+      <a href="#gifts-section" class="nav-chip">🎁 Gifts</a>
+      <a href="#letter-section" class="nav-chip">💌 Letter</a>
+      <a href="#cake-section" class="nav-chip">🎂 Cake</a>
+    </nav>
 
     <!-- Floating Controls Bar -->
     <div class="floating-controls">
@@ -239,18 +273,18 @@
         </span>
         <span class="music-label">Play Birthday Song</span>
       </button>
-      <button id="relock-btn" class="pill-btn lock-pill" type="button" title="Back to Calculator">
+      <button id="relock-btn" class="pill-btn lock-pill" type="button" title="Back to Start">
         🔒 Lock
       </button>
     </div>
 
-    <!-- HERO & LIVE COUNTERS -->
+    <!-- HERO & 1/1/2027 COUNTDOWN -->
     <header class="hero-section">
       <div class="hero-inner glass-card shimmer-card">
         <div class="moon-crest" aria-hidden="true">🌙</div>
 
         <div id="milestone-badge" class="milestone-badge">
-          ✨ Special Birthday Surprise • Road to 18th (2027) ✨
+          ✨ Special Birthday Surprise • Counting Down To 1 / 1 / 2027 ✨
         </div>
 
         <div class="hero-cake-wrap" aria-hidden="true">
@@ -273,6 +307,9 @@
           <button id="hero-music-btn" class="action-btn secondary-glass" type="button">
             🎵 Play Melody
           </button>
+          <a href="#quotes-section" class="action-btn secondary-glass">
+            💭 Love Quotes
+          </a>
           <a href="#gifts-section" class="action-btn secondary-glass">
             🎁 Open Gifts
           </a>
@@ -281,31 +318,53 @@
           </a>
         </div>
 
-        <!-- 18th Birthday Countdown -->
+        <!-- Countdown from Today until 1/1/2027 -->
         <div class="counters-grid">
           <article class="counter-card glass-subcard">
-            <h2 id="countdown-heading" class="counter-heading">👑 Countdown to 18th Birthday (2027)</h2>
+            <h2 id="countdown-heading" class="counter-heading">⏳ Countdown From Today to 1 / 1 / 2027</h2>
             <div id="bday-countdown" class="counter-boxes">
               <div class="time-box"><span id="cd-days">0</span><small>Days</small></div>
               <div class="time-box"><span id="cd-hours">0</span><small>Hours</small></div>
               <div class="time-box"><span id="cd-mins">0</span><small>Mins</small></div>
               <div class="time-box"><span id="cd-secs">0</span><small>Secs</small></div>
             </div>
-            <p id="eighteenth-special-msg" class="eighteenth-special-msg hidden">
-              🎉 Welcome to 18! Your golden chapter has officially begun! ✨
+            <p id="target-reached-msg" class="eighteenth-special-msg hidden">
+              🎉 Happy New Year 2027! Wishing you a radiant new beginning! ✨
             </p>
           </article>
         </div>
       </div>
     </header>
 
-    <!-- MEMORY GALLERY (EMOTIONAL ANIME SCENES) -->
+    <!-- EMOTIONAL LOVE QUOTES (FULL ENGLISH) -->
+    <section id="quotes-section" class="content-section">
+      <div class="section-header reveal-item">
+        <span class="section-tag">💭 Unspoken Words In Pure English</span>
+        <h2 class="section-title gradient-text">Quiet Love, Deep Feelings</h2>
+        <p class="section-subtitle">
+          A few honest lines about loving softly from a distance—expecting nothing, yet wishing you everything.
+        </p>
+      </div>
+
+      <div class="quote-spotlight glass-card shimmer-card reveal-item">
+        <span class="quote-mark" aria-hidden="true">“</span>
+        <p id="spotlight-quote" class="spotlight-text"></p>
+        <p id="spotlight-sub" class="spotlight-sub"></p>
+        <button id="next-quote-btn" class="action-btn secondary-glass" type="button">
+          💫 Next
+        </button>
+      </div>
+
+      <div id="quotes-grid" class="quotes-grid"></div>
+    </section>
+
+    <!-- ONE-SIDED LOVE PHOTO GALLERY -->
     <section id="gallery-section" class="content-section">
       <div class="section-header reveal-item">
-        <span class="section-tag">🌸 Starlit &amp; Heartfelt Moments</span>
-        <h2 class="section-title gradient-text">Our Dreamy Anime Gallery</h2>
+        <span class="section-tag">🌙 Silhouettes, Letters &amp; Silent Moments</span>
+        <h2 class="section-title gradient-text">Frames Of Quiet Love</h2>
         <p class="section-subtitle">
-          Hover any polaroid to straighten it, click to view up close, or add your own favourite photos anytime!
+          Hover any polaroid to straighten it, tap to view up close, or preview your own photos right here.
         </p>
         <div class="gallery-toolbar">
           <label for="photo-upload" class="action-btn secondary-glass upload-label">
@@ -324,7 +383,7 @@
     <!-- INTERACTIVE GIFT BOXES -->
     <section id="gifts-section" class="content-section">
       <div class="section-header reveal-item">
-        <span class="section-tag">🎀 Wrapped With Stardust &amp; Love</span>
+        <span class="section-tag">🎀 Wrapped With Stardust &amp; Care</span>
         <h2 class="section-title gradient-text">Tap To Unwrap Your Birthday Gifts</h2>
         <p class="section-subtitle">
           Four little mystery gift boxes waiting just for <span class="inline-name">1109</span> — tap each ribboned box to open it!
@@ -412,7 +471,7 @@
           <!-- Middle Tier -->
           <div class="cake-tier tier-mid">
             <div class="icing-drip"></div>
-            <div class="cake-ribbon">1109 • 18 ✨</div>
+            <div class="cake-ribbon">1109 💖</div>
           </div>
           <!-- Base Tier -->
           <div class="cake-tier tier-base">
@@ -442,8 +501,8 @@
 
     <footer class="site-footer">
       <p>
-        Made with 💖, anime skies &amp; stardust • For
-        <span id="footer-name">1109</span> • From <span id="footer-from">Someone Who Adores You</span>
+        Made with 💖, silent prayers &amp; stardust • For
+        <span id="footer-name">1109</span> • From <span id="footer-from">Someone Who Loves You Silently</span>
       </p>
     </footer>
   </div>

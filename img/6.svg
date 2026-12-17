@@ -1,0 +1,32 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14062b"/>
+      <stop offset="50%" stop-color="#3a125e"/>
+      <stop offset="100%" stop-color="#1b0933"/>
+    </linearGradient>
+    <filter id="blur6"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg6)"/>
+  <!-- Dreamy warm bokeh lights behind rain glass -->
+  <g filter="url(#blur6)" opacity="0.72">
+    <circle cx="170" cy="180" r="65" fill="#ff4d94"/>
+    <circle cx="350" cy="140" r="55" fill="#ffd166"/>
+    <circle cx="580" cy="210" r="75" fill="#c77dff"/>
+    <circle cx="240" cy="410" r="70" fill="#ff85b3"/>
+    <circle cx="530" cy="430" r="65" fill="#ffd166"/>
+  </g>
+  <!-- Condensation heart traced gently on glass -->
+  <path d="M400 415 C400 415 275 335 275 245 C275 198 312 168 352 168 C378 168 394 184 400 198 C406 184 422 168 448 168 C488 168 525 198 525 245 C525 335 400 415 400 415 Z"
+        fill="rgba(255, 235, 248, 0.1)"
+        stroke="#ffe5f4"
+        stroke-width="7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        opacity="0.88"/>
+  <!-- Soft sparkling droplets -->
+  <g fill="#ffffff" opacity="0.5">
+    <circle cx="120" cy="95" r="3"/><circle cx="670" cy="120" r="3.5"/><circle cx="145" cy="485" r="2.5"/>
+    <circle cx="640" cy="495" r="3"/><circle cx="400" cy="95" r="2.5"/><circle cx="470" cy="490" r="2.5"/>
+  </g>
+</svg>
